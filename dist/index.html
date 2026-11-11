@@ -1,3 +1,308 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banarasi Thath | Authentic Banarasi Zaika</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><style>:root{--m:#511124;--g:#c68e35;--c:#fff8ed;--i:#281a16}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--c);color:var(--i);font:16px 'DM Sans'}h1,h2,h3{font-family:'Playfair Display'}.w{width:min(1140px,calc(100% - 40px));margin:auto}.ey{color:var(--g);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.btn{display:inline-block;padding:12px 17px;border:1px solid var(--g);background:transparent;color:inherit;font:700 .8rem 'DM Sans';text-decoration:none;cursor:pointer}.gold{background:var(--g);color:#29190a}header{position:absolute;width:100%;z-index:2;color:white}.nav{height:76px;display:flex;justify-content:space-between;align-items:center}.brand{font:1.45rem 'Playfair Display'}.brand small{display:block;font:700 .52rem 'DM Sans';letter-spacing:.14em;color:#f0c76e}.nav a{color:white;text-decoration:none;margin-left:20px;font-size:.8rem}.hero{min-height:610px;display:flex;align-items:end;color:white;background:linear-gradient(90deg,#29050ed9,transparent),url('https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=2000&q=85') center/cover}.hero .w{padding-bottom:65px}.hero h1{font-size:clamp(3rem,5.8vw,6rem);line-height:.96;margin:14px 0}.hero p{max-width:450px;line-height:1.7}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}section{padding:58px 0}.menu{background:#f0dfc2;text-align:center}.menu h2,.title{font-size:clamp(2.4rem,4.5vw,4.7rem);margin:10px 0}.content{display:none;text-align:left;margin-top:25px}.menu.open .content{display:block}.filters{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}.filters button,.filters input{padding:9px 10px;border:1px solid #caa675;background:#fff9ef;font:inherit;font-size:.78rem}.filters button.active{background:var(--m);color:white}.filters input{margin-left:auto}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fffaf1;overflow:hidden;text-align:left;border:1px solid #ead7b9}.card img{width:100%;height:165px;object-fit:cover;display:block}.card div{padding:14px}.card h3{margin:0 0 6px;font-size:1.2rem}.card p{font-size:.82rem;color:#65544a;min-height:33px}.tag{font-size:.68rem;color:#bb6327;font-weight:bold}.price{font-weight:bold}.order{background:var(--m);color:white}.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.order-card{padding:28px;background:#69172e;border:1px solid #9e5f45}.order-card h3{margin:6px 0}.order-card p{color:#ecd4c6;line-height:1.6}.review{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.rating{font:5rem 'Playfair Display';color:var(--m);line-height:1}.review p{line-height:1.7;color:#65544a}.insta{background:#fff0db}.insta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.insta-tile{aspect-ratio:1;background:linear-gradient(#51112488,#51112422),url('https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=700&q=85') center/cover;display:flex;align-items:end;padding:13px;color:white;font-weight:700}.find{background:#211714;color:#f8e9d5;padding:52px 0}.find h2{font-size:clamp(2.3rem,4vw,4rem);margin:10px 0}.find p{line-height:1.7;color:#dfcabc}.modal{display:none;position:fixed;inset:0;background:#160a0bd9;z-index:5;align-items:end;justify-content:center;padding:16px}.modal.show{display:flex}.sheet{background:#fff9ef;max-width:650px;width:100%;padding:25px;position:relative}.close{position:absolute;right:10px;top:10px;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer}@media(max-width:720px){.nav a{display:none}.hero{min-height:560px}.hero .w{padding-bottom:50px}.cards{grid-template-columns:1fr 1fr;gap:10px}.card img{height:120px}.card div{padding:11px}.card p{display:none}.filters input{width:100%;margin-left:0}.order-grid,.review{grid-template-columns:1fr}.insta-grid{grid-template-columns:1fr 1fr}section{padding:45px 0}}</style></head><body><header><nav class="w nav"><div class="brand">Banarasi Thath<small>AUTHENTIC BANARASI ZAIKA</small></div><div><a href="#menu">Menu</a><a href="#order">Order</a><a href="#reviews">Reviews</a><a href="#instagram">Instagram</a></div></nav></header><main><section class="hero"><div class="w"><span class="ey">A little taste of Kashi · Indore</span><h1>Banaras Ka Asli Zaika,<br>Ab Indore Mein.</h1><p>Authentic Banarasi flavours, timeless recipes and a little taste of Kashi in the heart of Indore.</p><div class="actions"><button class="btn gold" id="hero">Explore Menu</button><a href="#order" class="btn">Order online</a></div></div></section><section id="menu" class="menu"><div class="w"><span class="ey">Galiyan of Banaras</span><h2>Aaiye, Banaras Ka Zaika Dekhiye</h2><p>Actual menu items and prices shared by the restaurant.</p><button id="open" class="btn gold">Open the Menu</button><div id="content" class="content"><div id="filters" class="filters"></div><div id="cards" class="cards"></div></div></div></section><section id="order" class="order"><div class="w"><span class="ey">Order your favourites</span><h2 class="title">Ghar Baithe Banarasi Zaika</h2><div class="order-grid"><article class="order-card"><span class="ey">Swiggy</span><h3>Order on Swiggy</h3><p>[OWNER-EDITABLE] Add Banarasi Thath’s official Swiggy link here.</p><a class="btn gold" href="#" onclick="alert('Please add the official Swiggy link in site content.');return false">Open Swiggy</a></article><article class="order-card"><span class="ey">Zomato</span><h3>Order on Zomato</h3><p>[OWNER-EDITABLE] Add Banarasi Thath’s official Zomato link here.</p><a class="btn gold" href="#" onclick="alert('Please add the official Zomato link in site content.');return false">Open Zomato</a></article></div></div></section><section id="reviews"><div class="w review"><div><span class="ey">Google reviews</span><div class="rating">4.5★</div><b>Google Reviews · around 179 reviews</b></div><div><h2 class="title">Mehmaan Kya Kehte Hain</h2><p>Real review content is intentionally not duplicated here. Use the button below to read reviews on Google.</p><a target="_blank" class="btn gold" href="https://www.google.com/maps/search/?api=1&query=Banarasi+Thath+Indore">Read Reviews on Google</a></div></div></section><section id="instagram" class="insta"><div class="w"><span class="ey">Instagram</span><h2 class="title">Banaras, Served on a Plate</h2><p>[OWNER-EDITABLE] Connect the official Instagram profile to show latest Reels and posts.</p><div class="insta-grid"><div class="insta-tile">Food moments</div><div class="insta-tile">Behind the scenes</div><div class="insta-tile">Reels & stories</div><div class="insta-tile">Visit us</div></div><p style="margin-top:20px"><a class="btn" href="#" onclick="alert('Add the official Instagram URL in site content.');return false">Follow on Instagram</a></p></div></section><section class="find"><div class="w"><span class="ey">Find us</span><h2>Come for the zaika. Stay for the ehsaas.</h2><p>Shop No. 3, Nagar Nigam Parking, Near Hotel Marriott, Scheme No. 54, Indore, Madhya Pradesh 452010<br>+91 91710 00306 · 11 AM – 11 PM</p><a class="btn gold" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Shop+No+3+Nagar+Nigam+Parking+Near+Hotel+Marriott+Scheme+No+54+Indore">Get Directions</a></div></section></main><div class="modal" id="modal"><div id="sheet" class="sheet"></div></div><script>
-const A='https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85',B='https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=900&q=85';const d=[['Banarasi Tamatar Chaat','Chaat','₹60','Chatpata|Veg|Bestseller',A],['Banarasi Aloo Tikki','Chaat','₹30','Chatpata|Veg',B],['Banarasi Dahi Phulki','Chaat','₹20','Light|Veg',A],['Banarasi Kachori','Nashta','₹60','Crispy|Veg|Bestseller',B],['Chena Dahi Bada','Chaat','₹30','Light|Veg',A],['Kesar Malai Imarti','Meetha','₹60','Meetha|Veg|Bestseller',B],['Banarasi Spring Roll','Specials','₹100','Crispy|Veg',A],['Chilli Besan Patty','Specials','₹80','Spicy|Veg',B],['Kulhad Chai','Beverages','₹15','Veg',A],['Malai Chai','Beverages','₹40','Veg',B]];let filter='All',search='';const cards=document.querySelector('#cards'),f=document.querySelector('#filters');function draw(){let r=d.filter(x=>(filter==='All'||x[1]===filter||x[3].includes(filter))&&x[0].toLowerCase().includes(search));cards.innerHTML=r.map(x=>`<article class="card"><img src="${x[4]}" onerror="this.src='${A}'" alt="${x[0]}"><div><h3>${x[0]}</h3><p>Authentic Banarasi selection.</p><span class="tag">${x[3].replaceAll('|',' · ')}</span><p><span class="price">${x[2]}</span> &nbsp; <button class="story" data-n="${x[0]}">Know the Story →</button></p></div></article>`).join('');document.querySelectorAll('.story').forEach(b=>b.onclick=()=>{sheet.innerHTML=`<button class="close" onclick="modal.classList.remove('show')">×</button><h2>${b.dataset.n}</h2><p>[OWNER-EDITABLE: Add verified dish story.]</p>`;modal.classList.add('show')})}function filt(){let x=['All','Chaat','Nashta','Specials','Meetha','Beverages','Veg','Spicy','Bestseller'];f.innerHTML=x.map(n=>`<button data-f="${n}" class="${n===filter?'active':''}">${n}</button>`).join('')+'<input id="s" placeholder="Search menu">';document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;filt();draw()});s.oninput=e=>{search=e.target.value.toLowerCase();draw()}}function open(){menu.classList.add('open');setTimeout(()=>content.scrollIntoView({behavior:'smooth'}),50)}hero.onclick=open;document.querySelector('#open').onclick=open;filt();draw();modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};
-</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banarasi Thath | Authentic Banarasi Zaika</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><style>
+:root{--m:#511124;--g:#c68e35;--c:#fff8ed;--i:#281a16;--card-bg:#fffaf1;--card-border:#ead7b9;--menu-bg:#f0dfc2;--filter-bg:#fff9ef;--filter-border:#caa675;--insta-bg:#fff0db;--review-p:#65544a;--modal-bg:#fff9ef;--sheet-shadow:0 -4px 40px #51112422}
+html.dark{--c:#12090a;--i:#f8e9d5;--card-bg:#1e0f12;--card-border:#3d1f25;--menu-bg:#1a0c0f;--filter-bg:#25121a;--filter-border:#4a2030;--insta-bg:#150c0e;--review-p:#c9b0a8;--modal-bg:#1e0f12;--sheet-shadow:0 -4px 40px #00000088}
+*{box-sizing:border-box;transition:background .3s,color .3s,border-color .3s}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--c);color:var(--i);font:16px 'DM Sans'}
+h1,h2,h3{font-family:'Playfair Display'}
+.w{width:min(1140px,calc(100% - 40px));margin:auto}
+.ey{color:var(--g);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.btn{display:inline-block;padding:12px 17px;border:1px solid var(--g);background:transparent;color:inherit;font:700 .8rem 'DM Sans';text-decoration:none;cursor:pointer;transition:all .25s}
+.gold{background:var(--g);color:#29190a}
+.gold:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn:not(.gold):hover{background:var(--g);color:#29190a}
+
+/* Dark Mode Toggle */
+#dm-toggle{position:fixed;bottom:24px;right:24px;z-index:99;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;font-size:1.4rem;display:flex;align-items:center;justify-content:center;background:var(--g);color:#29190a;box-shadow:0 4px 20px #0006;transition:all .3s;animation:popIn .4s ease}
+#dm-toggle:hover{transform:scale(1.12) rotate(20deg)}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+header{position:absolute;width:100%;z-index:2;color:white}
+.nav{height:76px;display:flex;justify-content:space-between;align-items:center}
+.brand{font:1.45rem 'Playfair Display'}
+.brand small{display:block;font:700 .52rem 'DM Sans';letter-spacing:.14em;color:#f0c76e}
+.nav a{color:white;text-decoration:none;margin-left:24px;font-size:1rem;opacity:.9;transition:opacity .2s;font-weight:600;letter-spacing:.02em}
+.nav a:hover{opacity:1}
+.hero{min-height:610px;display:flex;align-items:end;color:white;background:linear-gradient(90deg,#29050ed9,transparent),url('https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero .w{padding-bottom:65px}
+.hero h1{font-size:clamp(3rem,5.8vw,6rem);line-height:.96;margin:14px 0}
+.hero p{max-width:450px;line-height:1.7}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+section{padding:58px 0}
+
+/* Brand introduction */
+.brand-intro{background:var(--c)}
+.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.intro-grid h2{font-size:clamp(2.1rem,3.8vw,3.8rem);line-height:1.1;margin:10px 0 15px}
+.intro-grid p{max-width:650px;line-height:1.8;color:var(--review-p)}
+.intro-note{border-left:2px solid var(--g);padding:16px 0 16px 20px;font-family:'Playfair Display';font-size:1.35rem;line-height:1.45;color:var(--m)}
+html.dark .intro-note{color:#f0c76e}
+
+/* Menu */
+.menu{background:var(--menu-bg);text-align:center}
+.menu h2,.title{font-size:clamp(2.4rem,4.5vw,4.7rem);margin:10px 0}
+.content{display:none;text-align:left;margin-top:25px}
+.menu.open .content{display:block}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.filters button,.filters input{padding:9px 10px;border:1px solid var(--filter-border);background:var(--filter-bg);color:var(--i);font:inherit;font-size:.78rem;transition:all .2s}
+.filters button:hover{border-color:var(--g)}
+.filters button.active{background:var(--m);color:white;border-color:var(--m)}
+.filters input{margin-left:auto}
+.filters input::placeholder{color:var(--review-p)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card-bg);overflow:hidden;text-align:left;border:1px solid var(--card-border);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px #51112220}
+html.dark .card:hover{box-shadow:0 12px 32px #00000060}
+.card img{width:100%;height:165px;object-fit:cover;display:block}
+.card div{padding:14px}
+.card h3{margin:0 0 6px;font-size:1.2rem}
+.card p{font-size:.82rem;color:var(--review-p);min-height:33px}
+.tag{font-size:.68rem;color:#bb6327;font-weight:bold}
+.price{font-weight:bold}
+
+/* Order */
+.order{background:var(--m);color:white}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.order-card{padding:28px;background:#69172e;border:1px solid #9e5f45;transition:transform .25s}
+.order-card:hover{transform:translateY(-3px)}
+.order-card h3{margin:6px 0}
+.order-card p{color:#ecd4c6;line-height:1.6}
+
+/* Reviews */
+.review{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.rating{font:5rem 'Playfair Display';color:var(--m);line-height:1}
+.review p{line-height:1.7;color:var(--review-p)}
+
+/* Instagram */
+.insta{background:var(--insta-bg)}
+.insta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.insta-tile{aspect-ratio:1;background:linear-gradient(#51112488,#51112422),url('https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=700&q=85') center/cover;display:flex;align-items:end;padding:13px;color:white;font-weight:700;transition:transform .3s}
+.insta-tile:hover{transform:scale(1.03)}
+
+/* Find */
+.find{background:#211714;color:#f8e9d5;padding:52px 0}
+html.dark .find{background:#0a0304}
+.find h2{font-size:clamp(2.3rem,4vw,4rem);margin:10px 0}
+.find p{line-height:1.7;color:#dfcabc}
+
+/* Modal */
+.modal{display:none;position:fixed;inset:0;background:#160a0bd9;z-index:5;align-items:end;justify-content:center;padding:16px}
+.modal.show{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{background:var(--modal-bg);max-width:650px;width:100%;padding:25px;position:relative;box-shadow:var(--sheet-shadow);animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.close{position:absolute;right:10px;top:10px;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;background:var(--g);color:#29190a;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+
+@media(max-width:720px){
+  .nav a{display:none}
+  .hero{min-height:560px}.hero .w{padding-bottom:50px}
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card img{height:120px}.card div{padding:11px}.card p{display:none}
+  .filters input{width:100%;margin-left:0}
+  .order-grid,.review{grid-template-columns:1fr}
+  .insta-grid{grid-template-columns:1fr 1fr}
+  .intro-grid{grid-template-columns:1fr;gap:20px}
+  section{padding:45px 0}
+  #dm-toggle{bottom:16px;right:16px;width:44px;height:44px;font-size:1.1rem}
+}
+</style></head><body>
+
+<button id="dm-toggle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
+
+<header>
+  <nav class="w nav">
+    <div class="brand">Banarasi Thath<small>AUTHENTIC BANARASI ZAIKA</small></div>
+    <div>
+      <a href="#menu">Menu</a>
+      <a href="about.html">Our Story</a>
+      <a href="#order">Order</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#instagram">Instagram</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="w">
+      <span class="ey">A little taste of Kashi · Indore</span>
+      <h1>Banaras Ka Asli Zaika,<br>Ab Indore Mein.</h1>
+      <p>Authentic Banarasi flavours, timeless recipes and a little taste of Kashi in the heart of Indore.</p>
+      <div class="actions">
+        <button class="btn gold" id="hero-btn">Explore Menu</button>
+        <a href="#order" class="btn">Order online</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-intro" id="story">
+    <div class="w intro-grid">
+      <div>
+        <span class="ey">Banarasi Thath ki kahani</span>
+        <h2>स्वाद भी, सुकून भी, ठाठ भी!</h2>
+        <p>बनारसी ठाठ की शुरुआत इंदौर की एक खूबसूरत ज़रूरत से हुई—ऐसी चौपाटी, जहाँ स्वाद के साथ सुकून भी मिले। बनारस के जायकों और इंदौर के अपनेपन के बीच हमारी पूरी कहानी जानिए।</p>
+        <a class="btn gold" href="about.html">Read Our Story</a>
+      </div>
+      <aside class="intro-note">“यहाँ सिर्फ़ खाना नहीं, मौज परोसी जाती है!”</aside>
+    </div>
+  </section>
+
+  <section id="menu" class="menu">
+    <div class="w">
+      <span class="ey">Galiyan of Banaras</span>
+      <h2>Aaiye, Banaras Ka Zaika Dekhiye</h2>
+      <p>Actual menu items and prices shared by the restaurant.</p>
+      <button id="open-menu" class="btn gold">Open the Menu</button>
+      <div id="content" class="content">
+        <div id="filters" class="filters"></div>
+        <div id="cards" class="cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="order">
+    <div class="w">
+      <span class="ey">Order your favourites</span>
+      <h2 class="title">Ghar Baithe Banarasi Zaika</h2>
+      <div class="order-grid">
+        <article class="order-card">
+          <span class="ey">Swiggy</span>
+          <h3>Order on Swiggy</h3>
+          <p>[OWNER-EDITABLE] Add Banarasi Thath's official Swiggy link here.</p>
+          <a class="btn gold" href="#" onclick="alert('Please add the official Swiggy link in site content.');return false">Open Swiggy</a>
+        </article>
+        <article class="order-card">
+          <span class="ey">Zomato</span>
+          <h3>Order on Zomato</h3>
+          <p>[OWNER-EDITABLE] Add Banarasi Thath's official Zomato link here.</p>
+          <a class="btn gold" href="#" onclick="alert('Please add the official Zomato link in site content.');return false">Open Zomato</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="w review">
+      <div>
+        <span class="ey">Google reviews</span>
+        <div class="rating">4.5★</div>
+        <b>Google Reviews · around 179 reviews</b>
+      </div>
+      <div>
+        <h2 class="title">Mehmaan Kya Kehte Hain</h2>
+        <p>Real review content is intentionally not duplicated here. Use the button below to read reviews on Google.</p>
+        <a target="_blank" class="btn gold" href="https://www.google.com/maps/search/?api=1&query=Banarasi+Thath+Indore">Read Reviews on Google</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="instagram" class="insta">
+    <div class="w">
+      <span class="ey">Instagram</span>
+      <h2 class="title">Banaras, Served on a Plate</h2>
+      <p>[OWNER-EDITABLE] Connect the official Instagram profile to show latest Reels and posts.</p>
+      <div class="insta-grid">
+        <div class="insta-tile">Food moments</div>
+        <div class="insta-tile">Behind the scenes</div>
+        <div class="insta-tile">Reels &amp; stories</div>
+        <div class="insta-tile">Visit us</div>
+      </div>
+      <p style="margin-top:20px">
+        <a class="btn" href="#" onclick="alert('Add the official Instagram URL in site content.');return false">Follow on Instagram</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="find">
+    <div class="w">
+      <span class="ey">Find us</span>
+      <h2>Come for the zaika. Stay for the ehsaas.</h2>
+      <p>Shop No. 3, Nagar Nigam Parking, Near Hotel Marriott, Scheme No. 54, Indore, Madhya Pradesh 452010<br>+91 91710 00306 · 11 AM – 11 PM</p>
+      <a class="btn gold" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Shop+No+3+Nagar+Nigam+Parking+Near+Hotel+Marriott+Scheme+No+54+Indore">Get Directions</a>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal"><div id="sheet" class="sheet"></div></div>
+
+<script>
+// ── Dark Mode ──────────────────────────────────────────────
+const toggle = document.getElementById('dm-toggle');
+const html = document.documentElement;
+const saved = localStorage.getItem('bt-dark');
+if (saved === 'true') { html.classList.add('dark'); toggle.textContent = '☀️'; }
+
+toggle.onclick = () => {
+  const on = html.classList.toggle('dark');
+  toggle.textContent = on ? '☀️' : '🌙';
+  localStorage.setItem('bt-dark', on);
+};
+
+// ── Menu Data ──────────────────────────────────────────────
+const A='https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85';
+const B='https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=900&q=85';
+const d=[
+  ['Banarasi Tamatar Chaat','Chaat','₹60','Chatpata|Veg|Bestseller',A],
+  ['Banarasi Aloo Tikki','Chaat','₹30','Chatpata|Veg',B],
+  ['Banarasi Dahi Phulki','Chaat','₹20','Light|Veg',A],
+  ['Banarasi Kachori','Nashta','₹60','Crispy|Veg|Bestseller',B],
+  ['Chena Dahi Bada','Chaat','₹30','Light|Veg',A],
+  ['Kesar Malai Imarti','Meetha','₹60','Meetha|Veg|Bestseller',B],
+  ['Banarasi Spring Roll','Specials','₹100','Crispy|Veg',A],
+  ['Chilli Besan Patty','Specials','₹80','Spicy|Veg',B],
+  ['Kulhad Chai','Beverages','₹15','Veg',A],
+  ['Malai Chai','Beverages','₹40','Veg',B]
+];
+
+let filter='All', search='';
+const cardsEl = document.querySelector('#cards');
+const filtersEl = document.querySelector('#filters');
+const menuSection = document.querySelector('#menu');
+const contentEl = document.querySelector('#content');
+
+function draw() {
+  let r = d.filter(x =>
+    (filter==='All' || x[1]===filter || x[3].includes(filter)) &&
+    x[0].toLowerCase().includes(search)
+  );
+  cardsEl.innerHTML = r.map(x => `
+    <article class="card">
+      <img src="${x[4]}" onerror="this.src='${A}'" alt="${x[0]}">
+      <div>
+        <h3>${x[0]}</h3>
+        <p>Authentic Banarasi selection.</p>
+        <span class="tag">${x[3].replaceAll('|',' · ')}</span>
+        <p><span class="price">${x[2]}</span> &nbsp;
+        <button class="story btn" style="padding:5px 10px;font-size:.75rem" data-n="${x[0]}">Know the Story →</button></p>
+      </div>
+    </article>`).join('');
+  document.querySelectorAll('.story').forEach(b => b.onclick = () => {
+    sheet.innerHTML = `<button class="close" onclick="modal.classList.remove('show')">×</button>
+      <h2>${b.dataset.n}</h2><p>[OWNER-EDITABLE: Add verified dish story.]</p>`;
+    modal.classList.add('show');
+  });
+}
+
+function buildFilters() {
+  let cats = ['All','Chaat','Nashta','Specials','Meetha','Beverages','Veg','Spicy','Bestseller'];
+  filtersEl.innerHTML = cats.map(n =>
+    `<button data-f="${n}" class="${n===filter?'active':''}">${n}</button>`
+  ).join('') + '<input id="s" placeholder="Search menu...">';
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
+    filter = b.dataset.f; buildFilters(); draw();
+  });
+  document.getElementById('s').oninput = e => { search = e.target.value.toLowerCase(); draw(); };
+}
+
+function openMenu() {
+  menuSection.classList.add('open');
+  setTimeout(() => contentEl.scrollIntoView({ behavior:'smooth' }), 50);
+}
+
+document.getElementById('hero-btn').onclick = openMenu;
+document.getElementById('open-menu').onclick = openMenu;
+buildFilters();
+draw();
+modal.onclick = e => { if (e.target === modal) modal.classList.remove('show'); };
+</script>
+</body></html>
