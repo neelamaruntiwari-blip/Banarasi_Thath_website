@@ -1,0 +1,143 @@
+const sprite = (file, tile) => ({
+  file,
+  x: ['0%', '50%', '100%'][tile % 3],
+  y: ['0%', '50%', '100%'][Math.floor(tile / 3)],
+});
+
+const chaat = 'assets/menu/chaat-sprite-v1.png';
+const southIndian = 'assets/menu/south-indian-sprite-v1.png';
+const parathaMomos = 'assets/menu/paratha-momos-sprite-v1.png';
+const chinese = 'assets/menu/chinese-sprite-v1.png';
+const specials = 'assets/menu/banarasi-snacks-sprite-v1.png';
+const cafe = 'assets/menu/cafe-sprite-v1.png';
+const extra = 'assets/menu/extra-snacks-sprite-v1.png';
+
+const dishes = [
+  ['Banarasi Tamatar Chaat', 'Chaat', '₹90', 'Chatpata|Veg|Bestseller', sprite(chaat, 0)],
+  ['Banarasi Aloo Tikki', 'Chaat', '₹50', 'Chatpata|Veg', sprite(chaat, 1)],
+  ['Banarasi Palak Patta Chaat', 'Chaat', '₹60 (4 pcs)', 'Crispy|Veg', sprite(chaat, 2)],
+  ['Banarasi Chena Dahi Bada', 'Chaat', '₹70 (2 pcs)', 'Light|Veg', sprite(chaat, 3)],
+  ['Banarasi Kachori', 'Chaat', '₹60 (2 pcs)', 'Crispy|Veg|Bestseller', sprite(chaat, 4)],
+  ['Banarasi Dahi Phulki', 'Chaat', '₹40 (5 pcs)', 'Light|Veg', sprite(chaat, 5)],
+  ['Banarasi Phulki', 'Chaat', '₹40 (6 pcs)', 'Chatpata|Veg', sprite(chaat, 6)],
+  ['Banarasi Imarti', 'Chaat', '₹60 (1 pc)', 'Meetha|Veg', sprite(chaat, 7)],
+  ['Banarasi Kesar Malai Imarti', 'Chaat', '₹100 (1 pc)', 'Meetha|Veg', sprite(chaat, 8)],
+  ['Banarasi Plain Dosa', 'South Indian', '₹70', 'Veg', sprite(southIndian, 0)],
+  ['Banarasi Masala Dosa', 'South Indian', '₹90', 'Veg|Bestseller', sprite(southIndian, 1)],
+  ['Banarasi Paneer Dosa', 'South Indian', '₹120', 'Veg', sprite(southIndian, 2)],
+  ['Banarasi Special Dosa', 'South Indian', '₹150', 'Veg', sprite(southIndian, 3)],
+  ['Banarasi Vada Sambar', 'South Indian', '₹40 (2 pcs)', 'Veg', sprite(southIndian, 4)],
+  ['Banarasi Idli Sambar', 'South Indian', '₹40 (2 pcs)', 'Veg', sprite(southIndian, 5)],
+  ['Banarasi Veg Uttapam', 'South Indian', '₹50', 'Veg', sprite(southIndian, 6)],
+  ['Banarasi Butter Uttapam', 'South Indian', '₹60', 'Veg', sprite(southIndian, 7)],
+  ['Banarasi French Fries', 'South Indian', '₹50', 'Crispy|Veg', sprite(southIndian, 8)],
+  ['Aloo Paratha with Curd', 'Paratha & Bhature', '₹120 (2 pcs)', 'Veg', sprite(parathaMomos, 0)],
+  ['Onion Paratha with Curd', 'Paratha & Bhature', '₹120 (2 pcs)', 'Veg', sprite(parathaMomos, 1)],
+  ['Cheese Paratha with Curd', 'Paratha & Bhature', '₹120 (2 pcs)', 'Veg', sprite(parathaMomos, 2)],
+  ['Paneer Paratha with Curd', 'Paratha & Bhature', '₹120 (2 pcs)', 'Veg', sprite(parathaMomos, 3)],
+  ['Chole Bhature', 'Paratha & Bhature', '₹80 (2 pcs)', 'Veg|Bestseller', sprite(parathaMomos, 4)],
+  ['Cheese Momos', 'Momos', '₹100 (6 pcs)', 'Veg', sprite(parathaMomos, 5)],
+  ['Veg Crunchy Momos', 'Momos', '₹90 (6 pcs)', 'Crispy|Veg', sprite(parathaMomos, 6)],
+  ['Veg Momos', 'Momos', '₹60 (6 pcs)', 'Veg', sprite(parathaMomos, 7)],
+  ['Paneer Momos', 'Momos', '₹100 (6 pcs)', 'Veg', sprite(parathaMomos, 8)],
+  ['Banarasi Veg Fried Rice', 'Chinese', '₹90', 'Veg', sprite(chinese, 0)],
+  ['Banarasi Desi Chowmein', 'Chinese', '₹90', 'Spicy|Veg', sprite(chinese, 1)],
+  ['Banarasi Hakka Noodles', 'Chinese', '₹90', 'Spicy|Veg', sprite(chinese, 2)],
+  ['Banarasi Chilli Paneer Dry', 'Chinese', '₹120 (12 pcs)', 'Spicy|Veg', sprite(chinese, 3)],
+  ['Banarasi Chilli Paneer Gravy', 'Chinese', '₹130', 'Spicy|Veg', sprite(chinese, 4)],
+  ['Banarasi Veg Manchurian Dry', 'Chinese', '₹100 (8 pcs)', 'Spicy|Veg', sprite(chinese, 5)],
+  ['Banarasi Veg Manchurian Gravy', 'Chinese', '₹120', 'Spicy|Veg', sprite(chinese, 6)],
+  ['Banarasi Cheese Stick', 'Chinese', '₹100 (5 pcs)', 'Crispy|Veg', sprite(chinese, 7)],
+  ['Banarasi White Sauce Pasta', 'Chinese', '₹140', 'Veg', sprite(chinese, 8)],
+  ['Banarasi Red Sauce Pasta', 'Chinese', '₹100', 'Spicy|Veg', sprite(extra, 0)],
+  ['Banarasi Triangle Nuggets', 'Chinese', '₹70 (6 pcs)', 'Crispy|Veg', sprite(extra, 1)],
+  ['Banarasi Veg Falafel Kebab', 'Banarasi Specials', '₹80 (4 pcs)', 'Veg', sprite(specials, 0)],
+  ['Banarasi Little Bites', 'Banarasi Specials', '₹80 (6 pcs)', 'Veg', sprite(specials, 1)],
+  ['Banarasi Hara Bhara Kebab', 'Banarasi Specials', '₹80 (4 pcs)', 'Veg', sprite(specials, 2)],
+  ['Banarasi Cheese Corn Balls', 'Banarasi Specials', '₹90 (8 pcs)', 'Crispy|Veg', sprite(specials, 3)],
+  ['Banarasi Malai Corn Balls', 'Banarasi Specials', '₹80 (6 pcs)', 'Crispy|Veg', sprite(specials, 4)],
+  ['Banarasi Dosa Balls', 'Banarasi Specials', '₹80 (6 pcs)', 'Crispy|Veg', sprite(specials, 5)],
+  ['Banarasi Cheese Samosa', 'Banarasi Specials', '₹80 (4 pcs)', 'Crispy|Veg', sprite(specials, 6)],
+  ['Banarasi Malai Roll', 'Banarasi Specials', '₹130 (4 pcs)', 'Crispy|Veg|Bestseller', sprite(specials, 7)],
+  ['Banarasi Spring Roll', 'Banarasi Specials', '₹100 (4 pcs)', 'Crispy|Veg', sprite(specials, 8)],
+  ['Banarasi Chai', 'Beverages', '₹20', 'Veg', sprite(cafe, 0)],
+  ['Banarasi Hot Coffee', 'Beverages', '₹40', 'Veg', sprite(cafe, 1)],
+  ['Banarasi Cold Coffee', 'Beverages', '₹80', 'Veg', sprite(cafe, 2)],
+  ['Banarasi Cold Coffee with Ice Cream', 'Beverages', '₹100', 'Veg', sprite(cafe, 3)],
+  ['Banarasi Mix Fruit Lassi', 'Beverages', '₹70', 'Veg', sprite(cafe, 4)],
+  ['Banarasi Kesar Pista Malai Ice Cream', 'Beverages', '₹110 (2 pcs)', 'Meetha|Veg', sprite(cafe, 5)],
+  ['Banarasi Delhi Cheese Toast', 'Cafe', '₹70 (1 pc)', 'Veg', sprite(cafe, 6)],
+  ['Banarasi Veg Sandwich', 'Cafe', '₹50', 'Veg', sprite(cafe, 7)],
+  ['Brownie', 'Cafe', '₹120 (1 pc)', 'Meetha|Veg', sprite(cafe, 8)],
+  ['Banarasi Veg Burger', 'Cafe', '₹50', 'Veg', sprite(extra, 2)],
+];
+
+let filter = 'All';
+let search = '';
+const cards = document.querySelector('#cards');
+const filters = document.querySelector('#filters');
+const menu = document.querySelector('#menu');
+const content = document.querySelector('#content');
+
+function draw() {
+  const results = dishes.filter((dish) => (
+    (filter === 'All' || dish[1] === filter || dish[3].includes(filter))
+    && dish[0].toLowerCase().includes(search)
+  ));
+  cards.innerHTML = results.length ? results.map((dish) => {
+    const photo = dish[4];
+    return `<article class="card"><div class="dish-photo" role="img" aria-label="Representative food photograph for ${dish[0]}" style="--dish-image:url('${photo.file}');--dish-x:${photo.x};--dish-y:${photo.y}"></div><div class="card-body"><h3>${dish[0]}</h3><div class="meta"><span class="tag">${dish[3].replaceAll('|', ' · ')}</span><span class="price">${dish[2]}</span></div></div></article>`;
+  }).join('') : '<p class="empty">No dishes match that search. Try another category.</p>';
+}
+
+function buildFilters() {
+  const categories = [
+    ['All', 'All'], ['Chaat', 'Chaat'], ['South Indian & Fries', 'South Indian'],
+    ['Paratha & Chole Bhature', 'Paratha & Bhature'], ['Banarasi Momos', 'Momos'],
+    ['Banarasi Chinese', 'Chinese'], ['Young Banarasi Thath', 'Banarasi Specials'],
+    ['Chai, Coffee & Ice Cream', 'Beverages'], ['Sandwich, Burger & Brownie', 'Cafe'],
+    ['Veg', 'Veg'], ['Spicy', 'Spicy'], ['Bestseller', 'Bestseller'],
+  ];
+  filters.innerHTML = categories.map(([label, value]) => `<button type="button" data-filter="${value}" class="${value === filter ? 'active' : ''}" aria-pressed="${value === filter}">${label}</button>`).join('') + '<input id="search" type="search" aria-label="Search menu" placeholder="Search dishes">';
+  document.querySelectorAll('[data-filter]').forEach((button) => {
+    button.onclick = () => { filter = button.dataset.filter; buildFilters(); draw(); };
+  });
+  document.querySelector('#search').oninput = (event) => { search = event.target.value.toLowerCase(); draw(); };
+}
+
+function openMenu() {
+  menu.classList.add('open');
+  document.querySelector('#open-menu').textContent = 'Menu open';
+  setTimeout(() => content.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+}
+
+document.querySelector('#hero-btn').onclick = openMenu;
+document.querySelector('#open-menu').onclick = openMenu;
+document.querySelector('#menu-toggle').onclick = () => {
+  const button = document.querySelector('#menu-toggle');
+  const links = document.querySelector('#nav-links');
+  const open = links.classList.toggle('open');
+  button.setAttribute('aria-expanded', open);
+};
+document.querySelectorAll('#nav-links a').forEach((link) => {
+  link.onclick = () => {
+    document.querySelector('#nav-links').classList.remove('open');
+    document.querySelector('#menu-toggle').setAttribute('aria-expanded', 'false');
+  };
+});
+const theme = document.querySelector('#theme-toggle');
+function updateTheme() {
+  const darkModeOn = document.documentElement.classList.contains('dark');
+  theme.textContent = darkModeOn ? '☀' : '☾';
+  theme.setAttribute('aria-label', darkModeOn ? 'Switch to light mode' : 'Switch to dark mode');
+  theme.title = theme.getAttribute('aria-label');
+}
+if (localStorage.getItem('bt-dark') === 'true') document.documentElement.classList.add('dark');
+updateTheme();
+theme.onclick = () => {
+  document.documentElement.classList.toggle('dark');
+  localStorage.setItem('bt-dark', document.documentElement.classList.contains('dark'));
+  updateTheme();
+};
+buildFilters();
+draw();
