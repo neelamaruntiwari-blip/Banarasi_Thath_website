@@ -27,13 +27,12 @@ header{position:absolute;z-index:10;width:100%;color:#fff}
 .nav-links a:hover,.nav-links a:focus-visible{color:#f3ca78}
 .menu-toggle{display:none;background:transparent;border:1px solid #ffffff88;color:#fff;padding:8px 10px}
 
-.hero{min-height:650px;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(90deg,#23050de8 0%,#3d0c1fbd 45%,#1906083d 100%),url('https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=2000&q=85') center/cover}
-.hero-copy{max-width:670px;padding:0 0 82px}
-.hero h1{max-width:670px;margin:14px 0 20px;font:600 clamp(2.8rem,4.9vw,4.9rem)/1.02 'Playfair Display',serif;letter-spacing:-.035em}
+.hero{position:relative;isolation:isolate;min-height:clamp(600px,76vh,700px);display:flex;align-items:center;color:var(--cream);background:linear-gradient(90deg,#4a1022f5 0%,#4a1022e8 34%,#4a10229e 56%,#4a102218 100%),url('assets/images/varanasi-ganga-ghat-dawn.jpg') center/cover no-repeat;background-color:#281914}
+.hero-copy{position:relative;z-index:1;max-width:710px;padding:58px 0 48px;transform:translateY(-16px)}
+.hero h1{max-width:710px;margin:14px 0 18px;font:600 clamp(2.6rem,4.55vw,4.35rem)/1.07 'Playfair Display',serif;letter-spacing:-.035em;text-wrap:balance}
 .hero h1 span{display:block}
-.hero p{max-width:500px;margin:0;color:#fff0df;font-size:1.02rem;line-height:1.72}
-.actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
-.actions .btn:not(.gold){color:#fff;border-color:#efd39d}
+.hero p{max-width:510px;margin:0;color:#fff5e8;font-size:1.02rem;line-height:1.72}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hero .btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 20px}.hero .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--brown)}.hero .btn.gold:hover,.hero .btn.gold:focus-visible{background:#e0ae50;border-color:#e0ae50;transform:translateY(-1px)}.actions .btn:not(.gold){color:var(--cream);border-color:var(--cream)}.actions .btn:not(.gold):hover,.actions .btn:not(.gold):focus-visible{background:var(--cream);color:var(--maroon);transform:translateY(-1px)}.photo-credit{position:absolute;z-index:1;right:82px;bottom:16px;max-width:calc(100% - 108px);color:#fff5e8cc;font-size:.68rem;text-align:right}.photo-credit a{color:inherit;text-underline-offset:3px}
 section{padding:78px 0}
 
 .story{background:var(--cream)}
@@ -95,9 +94,10 @@ section{padding:78px 0}
 .nav-links{display:none;position:absolute;top:68px;right:16px;left:16px;padding:14px;background:#3d0b1bdd;backdrop-filter:blur(12px);flex-direction:column;align-items:stretch;gap:0}
 .nav-links.open{display:flex}
 .nav-links a{padding:11px}
-.hero{min-height:600px}
-.hero-copy{padding-bottom:58px}
+.hero{min-height:610px;background-position:58% center}
+.hero-copy{padding:98px 0 58px;transform:none}
 .hero h1{font-size:clamp(2.65rem,9.8vw,4rem);max-width:570px}
+.hero h1 span{display:inline}
 .hero p{font-size:1rem}
 .actions{margin-top:26px}
 section{padding:58px 0}
@@ -127,7 +127,7 @@ section{padding:58px 0}
 }
 
 </style></head><body><a class="skip" href="#main">Skip to content</a><button id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button><header><nav class="wrap nav" aria-label="Primary navigation"><a class="brand" href="index.html" aria-label="Banarasi Thath home">Banarasi Thath<small>AUTHENTIC BANARASI ZAIKA</small></a><button class="menu-toggle" id="menu-toggle" aria-controls="nav-links" aria-expanded="false">Menu</button><div class="nav-links" id="nav-links"><a href="#menu">Menu</a><a href="about.html">Our Story</a><a href="#reviews">Reviews</a><a href="#instagram">Gallery</a><a href="#find">Find us</a></div></nav></header><main id="main">
-<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-copy"><p class="eyebrow">A little taste of Kashi · Indore</p><h1 id="hero-title"><span>Banaras Ka Asli Zaika,</span><span>Ab Indore Mein.</span></h1><p>Experience the authentic flavours of Banaras, served with comfort, tradition and a touch of Thath.</p><div class="actions"><button class="btn gold" id="hero-btn">Explore Our Menu</button><a href="about.html" class="btn">Our Story</a></div></div></section>
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-copy"><p class="eyebrow">A little taste of Kashi · Indore</p><h1 id="hero-title"><span>Banaras Ka Asli Zaika,</span><span>Ab Indore Mein.</span></h1><p>Experience the authentic flavours of Banaras, served with comfort, tradition and a touch of Thath.</p><div class="actions"><button class="btn gold" id="hero-btn">Explore Our Menu</button><a href="about.html" class="btn">Our Story</a></div></div><small class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Varanasi_Ganga_Ghat.jpg" target="_blank" rel="noopener noreferrer">Dhirajpop / Wikimedia Commons</a> · CC BY-SA 4.0</small></section>
 <section class="story" id="story" aria-labelledby="story-title"><div class="wrap story-grid"><div><p class="eyebrow">Banarasi Thath ki kahani</p><h2 id="story-title" lang="hi">स्वाद भी, सुकून भी, ठाठ भी!</h2><p lang="hi">बनारसी ठाठ की शुरुआत इंदौर की एक खूबसूरत ज़रूरत से हुई—ऐसी चौपाटी, जहाँ स्वाद के साथ सुकून भी मिले। बनारस के जायकों और इंदौर के अपनेपन के बीच हमारी पूरी कहानी जानिए।</p><a class="btn gold" href="about.html">Read Our Story</a></div><figure class="story-image"><img loading="lazy" src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1100&q=85" alt="Banarasi-style food served in a bowl"><figcaption>Banaras → Indore</figcaption></figure></div></section>
 <section id="menu" class="menu" aria-labelledby="menu-title"><div class="wrap"><div class="menu-head"><div><p class="eyebrow">Galiyan of Banaras</p><h2 id="menu-title" class="title">Aaiye, Banaras Ka Zaika Dekhiye</h2></div><p>Restaurant menu ke original sections mein browse karein, ya apna favourite dish search karein.</p></div><p style="margin:26px 0 0"><button id="open-menu" class="btn gold">Explore the Menu</button></p><div id="content" class="content"><div id="filters" class="filters" aria-label="Menu filters"></div><div id="cards" class="cards" aria-live="polite"></div></div></div></section>
 <section id="reviews" class="reviews" aria-labelledby="reviews-title"><div class="wrap review-grid"><div><p class="eyebrow">Google reviews</p><div class="review-mark" aria-hidden="true">G</div></div><div class="review-copy"><h2 id="reviews-title" class="title">Mehmaan Kya Kehte Hain</h2><p>Explore the latest guest feedback directly on Google. Ratings and review totals are shown there so you always see current information.</p><a target="_blank" rel="noopener noreferrer" class="btn gold" href="https://maps.app.goo.gl/GXZGDE2XpxfzCpaf8">Read Reviews on Google</a></div></div></section>
