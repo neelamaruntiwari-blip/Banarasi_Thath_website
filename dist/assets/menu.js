@@ -79,6 +79,25 @@ const filters = document.querySelector('#filters');
 const menu = document.querySelector('#menu');
 const content = document.querySelector('#content');
 
+function descriptionFor(dish) {
+  const [name, category, , tags] = dish;
+  const profiles = {
+    Chaat: 'a Banaras-inspired balance of tangy flavour, aromatic spices and comforting street-food warmth',
+    'South Indian': 'a comforting spice-led flavour profile, finished with the familiar warmth of Banarasi Thath',
+    'Paratha & Bhature': 'a hearty, masala-forward taste with the comforting character of North Indian street food',
+    Momos: 'a satisfying, savoury bite with aromatic seasoning and a lively Banarasi Thath touch',
+    Chinese: 'bold Indo-Chinese flavour, balanced spices and a distinctly desi street-food character',
+    'Banarasi Specials': 'a signature Banarasi Thath flavour, with aromatic masalas and a satisfying street-food finish',
+    Beverages: 'a comforting café-style moment, thoughtfully paired with the warmth of Banarasi hospitality',
+    Cafe: 'a familiar café favourite with a flavourful, comforting Banarasi Thath touch',
+  };
+  const texture = tags.includes('Crispy') ? ' Crisp texture makes every bite more satisfying.'
+    : tags.includes('Spicy') ? ' A bold spice note gives it a lively finish.'
+      : tags.includes('Meetha') ? ' A gentle sweet note completes the experience.'
+        : '';
+  return `${name} brings ${profiles[category] || 'a warm, flavourful Banarasi experience'}.${texture}`;
+}
+
 function draw() {
   const results = dishes.filter((dish) => (
     (filter === 'All' || dish[1] === filter || dish[3].includes(filter))
@@ -88,6 +107,9 @@ function draw() {
     const photo = dish[4];
     return `<article class="card"><div class="dish-photo" role="img" aria-label="Representative food photograph for ${dish[0]}" style="--dish-image:url('${photo.file}');--dish-x:${photo.x};--dish-y:${photo.y}"></div><div class="card-body"><h3>${dish[0]}</h3><div class="meta"><span class="tag">${dish[3].replaceAll('|', ' · ')}</span><span class="price">${dish[2]}</span></div></div></article>`;
   }).join('') : '<p class="empty">No dishes match that search. Try another category.</p>';
+  cards.querySelectorAll('.card').forEach((card, index) => {
+    card.querySelector('h3').insertAdjacentHTML('afterend', `<p class="description">${descriptionFor(results[index])}</p>`);
+  });
 }
 
 function buildFilters() {
@@ -105,14 +127,19 @@ function buildFilters() {
   document.querySelector('#search').oninput = (event) => { search = event.target.value.toLowerCase(); draw(); };
 }
 
-function openMenu() {
-  menu.classList.add('open');
-  document.querySelector('#open-menu').textContent = 'Menu open';
-  setTimeout(() => content.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+function toggleMenu() {
+  const open = menu.classList.toggle('open');
+  const menuButton = document.querySelector('#open-menu');
+  menuButton.textContent = open ? 'Close Full Menu' : 'Explore Full Menu';
+  menuButton.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(() => content.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
 }
 
-document.querySelector('#hero-btn').onclick = openMenu;
-document.querySelector('#open-menu').onclick = openMenu;
+document.querySelector('#hero-btn').onclick = () => {
+  if (!menu.classList.contains('open')) toggleMenu();
+  else content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+document.querySelector('#open-menu').onclick = toggleMenu;
 document.querySelector('#menu-toggle').onclick = () => {
   const button = document.querySelector('#menu-toggle');
   const links = document.querySelector('#nav-links');
