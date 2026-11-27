@@ -12,7 +12,7 @@ const specials = 'assets/menu/banarasi-snacks-sprite-v1.png';
 const cafe = 'assets/menu/cafe-sprite-v1.png';
 const extra = 'assets/menu/extra-snacks-sprite-v1.png';
 
-const dishes = [
+let dishes = [
   ['Banarasi Tamatar Chaat', 'Chaat', '₹90', 'Chatpata|Veg|Bestseller', sprite(chaat, 0)],
   ['Banarasi Aloo Tikki', 'Chaat', '₹50', 'Chatpata|Veg', sprite(chaat, 1)],
   ['Banarasi Palak Patta Chaat', 'Chaat', '₹60 (4 pcs)', 'Crispy|Veg', sprite(chaat, 2)],
@@ -80,6 +80,7 @@ const menu = document.querySelector('#menu');
 const content = document.querySelector('#content');
 
 function descriptionFor(dish) {
+  if (dish[5]) return dish[5];
   const [name, category, , tags] = dish;
   const profiles = {
     Chaat: 'a Banaras-inspired balance of tangy flavour, aromatic spices and comforting street-food warmth',
@@ -96,6 +97,22 @@ function descriptionFor(dish) {
       : tags.includes('Meetha') ? ' A gentle sweet note completes the experience.'
         : '';
   return `${name} brings ${profiles[category] || 'a warm, flavourful Banarasi experience'}.${texture}`;
+}
+
+// Older menu photos are stored as a 3x3 sprite plus an optional #x,y marker.
+// Convert that marker back into the same object shape used by the menu renderer.
+// New images entered in Admin stay regular, centre-cropped images.
+function livePhoto(imageUrl, fallback) {
+  if (!imageUrl) return fallback;
+  const markerIndex = imageUrl.lastIndexOf('#');
+  if (markerIndex === -1) return { file: imageUrl, x: 'center', y: 'center' };
+  const file = imageUrl.slice(0, markerIndex);
+  const [x, y] = imageUrl.slice(markerIndex + 1).split(',');
+  return {
+    file: file || fallback.file,
+    x: x || 'center',
+    y: y || 'center',
+  };
 }
 
 function draw() {
@@ -168,3 +185,58 @@ theme.onclick = () => {
 };
 buildFilters();
 draw();
+
+// Live menu overrides merge with the approved local menu. This keeps every
+// approved item visible until the database has been seeded.
+async function loadLiveMenu() {
+  const config = window.BANARASI_SUPABASE_CONFIG || {
+    url: 'https://nheaiorzddnqxbxeofvl.supabase.co',
+    publishableKey: 'sb_publishable_5tf-jaeZvto5WdrrjQlXmQ_Wqv9m1V5',
+  };
+  if (!config.url || !config.publishableKey) return;
+  try {
+    if (!window.supabase) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.append(script);
+      });
+    }
+    const client = window.supabase.createClient(config.url, config.publishableKey);
+    const [{ data: rows, error: menuError }, { data: settings, error: settingsError }] = await Promise.all([
+      client.from('menu_items').select('*'),
+      client.from('site_settings').select('setting_key,setting_value'),
+    ]);
+    if (menuError || settingsError) throw menuError || settingsError;
+    const records = rows || [];
+    if (records.length) {
+      const byName = new Map(records.map((item) => [item.name.toLowerCase(), item]));
+      const merged = dishes.reduce((items, existing) => {
+        const live = byName.get(existing[0].toLowerCase());
+        if (!live) { items.push(existing); return items; }
+        byName.delete(existing[0].toLowerCase());
+        if (!live.available) return items;
+        const tags = [live.is_veg && 'Veg', live.is_spicy && 'Spicy', live.is_bestseller && 'Bestseller'].filter(Boolean).join('|') || 'Veg';
+        const photo = livePhoto(live.image_url, existing[4]);
+        items.push([live.name, live.category, live.price, tags, photo, live.description || '']);
+        return items;
+      }, []);
+      byName.forEach((live) => {
+        if (!live.available) return;
+        const tags = [live.is_veg && 'Veg', live.is_spicy && 'Spicy', live.is_bestseller && 'Bestseller'].filter(Boolean).join('|') || 'Veg';
+        merged.push([live.name, live.category, live.price, tags, livePhoto(live.image_url, { file: extra, x: 'center', y: 'center' }), live.description || '']);
+      });
+      dishes = merged;
+      draw();
+    }
+    const settingMap = Object.fromEntries((settings || []).map((item) => [item.setting_key, item.setting_value]));
+    if (settingMap.phone) document.querySelectorAll('[data-restaurant-phone]').forEach((node) => { node.textContent = settingMap.phone; });
+    if (settingMap.maps) document.querySelectorAll('[data-maps-link]').forEach((node) => { node.href = settingMap.maps; });
+  } catch (error) {
+    console.warn('Live menu could not be loaded; using the approved local menu.', error);
+  }
+}
+
+loadLiveMenu();
