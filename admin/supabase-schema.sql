@@ -34,7 +34,8 @@ stable
 security definer
 set search_path = public
 as $$
-  select exists (select 1 from public.admin_users where user_id = auth.uid());
+  select exists (select 1 from public.admin_users where user_id = auth.uid())
+    or coalesce(auth.jwt() ->> 'email', '') = 'neelamaruntiwari@gmail.com';
 $$;
 
 alter table public.menu_items enable row level security;
