@@ -4,10 +4,10 @@
 html.dark{--cream:#16090c;--ink:#faebd7;--muted:#d5bfb3;--line:#5d2b38;--sand:#251015;--card:#211014;--night:#0c0506}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 'DM Sans',sans-serif}
-img{max-width:100%}
+body{margin:0;overflow-x:hidden;background:var(--cream);color:var(--ink);font:16px/1.55 'DM Sans',sans-serif}
+img{display:block;max-width:100%}
 button,input{font:inherit}
-.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.wrap{width:min(1160px,calc(100% - clamp(32px,4vw,48px)));margin:auto}
 .eyebrow{margin:0 0 10px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .title{font:600 clamp(2.25rem,4.2vw,4.35rem)/1.04 'Playfair Display',serif;margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border:1px solid var(--gold);background:transparent;color:inherit;font-size:.81rem;font-weight:700;letter-spacing:.035em;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
@@ -20,20 +20,20 @@ button,input{font:inherit}
 
 header{position:absolute;z-index:10;width:100%;color:#fff}
 .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{color:#fff;text-decoration:none;font:600 1.55rem/1 'Playfair Display',serif}
-.brand small{display:block;margin-top:5px;color:#f0c76e;font:700 .53rem/1 'DM Sans',sans-serif;letter-spacing:.15em}
+.brand{position:relative;display:block;padding-left:64px;color:#fff;text-decoration:none;font:600 clamp(1.72rem,2.2vw,2rem)/1 'Playfair Display',serif}.brand::before{content:"";position:absolute;left:0;top:50%;width:52px;height:52px;transform:translateY(-50%);background:url('assets/images/banarasi-thath-logo-v1.png') center/contain no-repeat}.brand-logo,.brand-copy{display:none}
+.brand small{display:block;margin-top:6px;color:#f0c76e;font:700 .56rem/1 'DM Sans',sans-serif;letter-spacing:.15em}
 .nav-links{display:flex;align-items:center;gap:25px}
 .nav-links a{color:#fff;text-decoration:none;font-size:.88rem;font-weight:600;opacity:.92}
 .nav-links a:hover,.nav-links a:focus-visible{color:#f3ca78}
-.menu-toggle{display:none;background:transparent;border:1px solid #ffffff88;color:#fff;padding:8px 10px}
+.menu-toggle{display:none;min-height:44px;background:transparent;border:1px solid #ffffff88;color:#fff;padding:8px 12px;cursor:pointer}
 
 .hero{position:relative;isolation:isolate;min-height:clamp(600px,76vh,700px);display:flex;align-items:center;color:var(--cream);background:linear-gradient(90deg,#4a1022f5 0%,#4a1022e8 34%,#4a10229e 56%,#4a102218 100%),url('assets/images/varanasi-ganga-ghat-dawn.jpg') center/cover no-repeat;background-color:#281914}
 .hero-copy{position:relative;z-index:1;max-width:710px;padding:58px 0 48px;transform:translateY(-16px)}
-.hero h1{max-width:710px;margin:14px 0 18px;font:600 clamp(2.6rem,4.55vw,4.35rem)/1.07 'Playfair Display',serif;letter-spacing:-.035em;text-wrap:balance}
-.hero h1 span{display:block}
+.hero h1{max-width:720px;margin:14px 0 18px;text-align:left;font:600 clamp(2.6rem,4.55vw,4.35rem)/1.07 'Playfair Display',serif;letter-spacing:-.035em;text-wrap:balance}
+.hero h1 span{display:block}.hero h1 span:last-child{margin-top:.05em}
 .hero p{max-width:510px;margin:0;color:#fff5e8;font-size:1.02rem;line-height:1.72}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hero .btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 20px}.hero .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--brown)}.hero .btn.gold:hover,.hero .btn.gold:focus-visible{background:#e0ae50;border-color:#e0ae50;transform:translateY(-1px)}.actions .btn:not(.gold){color:var(--cream);border-color:var(--cream)}.actions .btn:not(.gold):hover,.actions .btn:not(.gold):focus-visible{background:var(--cream);color:var(--maroon);transform:translateY(-1px)}.photo-credit{position:absolute;z-index:1;right:82px;bottom:16px;max-width:calc(100% - 108px);color:#fff5e8cc;font-size:.68rem;text-align:right}.photo-credit a{color:inherit;text-underline-offset:3px}
-section{padding:78px 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hero .btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 20px}.hero .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--brown)}.hero .btn.gold:hover,.hero .btn.gold:focus-visible{background:#e0ae50;border-color:#e0ae50;transform:translateY(-1px)}.actions .btn:not(.gold){color:var(--cream);border-color:var(--cream)}.actions .btn:not(.gold):hover,.actions .btn:not(.gold):focus-visible{background:var(--cream);color:var(--maroon);transform:translateY(-1px)}
+section{padding:clamp(58px,7vw,78px) 0}
 
 .story{background:var(--cream)}
 .story-grid{display:grid;grid-template-columns:1fr .9fr;gap:clamp(32px,7vw,100px);align-items:center}
@@ -54,10 +54,10 @@ section{padding:78px 0}
 .filters button:hover,.filters button:focus-visible,.filters button.active{background:var(--maroon);border-color:var(--maroon);color:#fff}
 .filters input{margin-left:auto;width:min(240px,100%)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{display:flex;flex-direction:column;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #5111240c}
+.card{display:flex;min-width:0;flex-direction:column;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #5111240c}
 .dish-photo{height:185px;display:block;background-color:#dfc7a5;background-image:var(--dish-image),linear-gradient(135deg,#e8c38e,#8f4d27);background-size:300% 300%,cover;background-position:var(--dish-x) var(--dish-y),center;background-repeat:no-repeat}
 .card-body{display:flex;min-height:126px;flex:1;flex-direction:column;padding:17px}
-.card h3{margin:0;font:600 1.33rem/1.2 'Playfair Display',serif}
+.card h3{margin:0;overflow-wrap:anywhere;font:600 1.33rem/1.2 'Playfair Display',serif}
 .card .description{margin:9px 0 0;color:var(--muted);font-size:.84rem;line-height:1.55}
 .card p{margin:8px 0;color:var(--muted);font-size:.87rem}
 .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:15px}
@@ -81,27 +81,28 @@ section{padding:78px 0}
 .insta-photo.is-fallback::after{content:attr(data-fallback)}
 
 .find{background:var(--night);color:#f8e9d5}
-.find-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.find-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,7vw,104px);align-items:center}
 .find h2{max-width:620px}
 .find p{margin:20px 0 0;color:#dfcabc;line-height:1.8}
 .find .btn{margin-top:24px;color:#fff;border-color:#e1b65a}
-.map-link{display:block;min-height:245px;padding:30px;background:linear-gradient(135deg,#734528,#3c251d);color:#f5d89e;text-decoration:none;transition:filter .2s;box-shadow:inset 0 0 0 1px #f5d89e2b}
-.map-link:hover{filter:brightness(1.1)}
-.map-link strong{display:block;margin-top:76px;font:600 1.55rem 'Playfair Display',serif}.map-link::before{content:'⌖';display:grid;place-items:center;width:34px;height:34px;border:1px solid #f5d89e88;border-radius:50%;font-size:1.15rem}
+.map-link{display:flex;min-height:245px;padding:30px;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#734528,#3c251d);color:#f5d89e;text-decoration:none;transition:filter .2s,transform .2s;box-shadow:inset 0 0 0 1px #f5d89e2b}
+.map-link:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.map-link:focus-visible{outline:3px solid #f5d89e;outline-offset:4px}
+.map-link strong{display:block;max-width:420px;font:600 clamp(1.42rem,2vw,1.7rem)/1.18 'Playfair Display',serif}.map-link::before{content:'⌖';display:grid;place-items:center;width:34px;height:34px;border:1px solid #f5d89e88;border-radius:50%;font-size:1.15rem}
 
-@media(max-width:760px){.wrap{width:min(100% - 32px,1160px)}
+@media(max-width:840px){.wrap{width:min(100% - 32px,1160px)}
 .nav{min-height:72px}
+.brand{padding-left:51px;font-size:1.55rem}.brand::before{width:41px;height:41px}.brand small{margin-top:4px;font-size:.48rem}
 .menu-toggle{display:block}
-.nav-links{display:none;position:absolute;top:68px;right:16px;left:16px;padding:14px;background:#3d0b1bdd;backdrop-filter:blur(12px);flex-direction:column;align-items:stretch;gap:0}
-.nav-links.open{display:flex}
+.nav-links{position:absolute;top:68px;right:16px;left:16px;display:flex;padding:8px 14px;visibility:hidden;opacity:0;background:#3d0b1bdd;backdrop-filter:blur(12px);flex-direction:column;align-items:stretch;gap:0;pointer-events:none;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.nav-links.open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0)}
 .nav-links a{padding:11px}
-.hero{min-height:610px;background-position:58% center}
+.hero{min-height:clamp(570px,82vh,650px);background-position:58% center}
 .hero-copy{padding:98px 0 58px;transform:none}
 .hero h1{font-size:clamp(2.65rem,9.8vw,4rem);max-width:570px}
-.hero h1 span{display:inline}
+.hero h1 span{display:block}
 .hero p{font-size:1rem}
 .actions{margin-top:26px}
-section{padding:58px 0}
 .story-grid,.review-grid,.find-grid{grid-template-columns:1fr}
 .story-image,.story-image img{min-height:300px;height:300px}
 .menu-head,.insta-heading{align-items:flex-start;flex-direction:column}
@@ -112,10 +113,10 @@ section{padding:58px 0}
 .filters input{width:100%;margin-left:0}
 .filters{flex-wrap:nowrap;overflow-x:auto;scroll-padding-inline:4px;padding-bottom:8px}.filters input{flex:0 0 100%;order:2}.filters button{flex:0 0 auto}
 .insta-grid{grid-template-columns:1fr 1fr}
-.map-link strong{margin-top:65px}
+.map-link{min-height:220px;padding:26px}
 }
-@media(max-width:430px){.hero h1{font-size:clamp(2.45rem,11.3vw,3.2rem);line-height:1.06}
-.hero h1 span{display:inline}
+@media(max-width:430px){.wrap{width:min(100% - 24px,1160px)}.nav{min-height:68px}.brand{padding-left:44px;font-size:1.35rem}.brand::before{width:36px;height:36px}.brand small{font-size:.43rem;letter-spacing:.12em}.nav-links{top:64px;right:12px;left:12px}.hero{min-height:560px;background-position:60% center}.hero-copy{padding:88px 0 48px}.hero h1{font-size:clamp(2.45rem,11.3vw,3.2rem);line-height:1.06}
+.hero h1 span{display:block}
 .cards{grid-template-columns:1fr}
 .card{display:grid;grid-template-columns:130px 1fr}
 .dish-photo{height:100%;min-height:145px}
@@ -123,18 +124,19 @@ section{padding:58px 0}
 .story h2{font-size:2.2rem}
 .insta-grid{grid-template-columns:1fr}
 .insta-photo{aspect-ratio:16/10}
+.hero .btn{width:100%;min-height:50px}.actions{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *,*:before,*:after{transition:none!important}
 }
 
 </style></head><body><a class="skip" href="#main">Skip to content</a><button id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button><header><nav class="wrap nav" aria-label="Primary navigation"><a class="brand" href="index.html" aria-label="Banarasi Thath home">Banarasi Thath<small>AUTHENTIC BANARASI ZAIKA</small></a><button class="menu-toggle" id="menu-toggle" aria-controls="nav-links" aria-expanded="false">Menu</button><div class="nav-links" id="nav-links"><a href="#menu">Menu</a><a href="about.html">Our Story</a><a href="#reviews">Reviews</a><a href="#instagram">Gallery</a><a href="#find">Find us</a></div></nav></header><main id="main">
-<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-copy"><p class="eyebrow">A little taste of Kashi · Indore</p><h1 id="hero-title"><span>Banaras Ka Asli Zaika,</span><span>Ab Indore Mein.</span></h1><p>Experience the authentic flavours of Banaras, served with comfort, tradition and a touch of Thath.</p><div class="actions"><button class="btn gold" id="hero-btn">Explore Our Menu</button><a href="about.html" class="btn">Our Story</a></div></div><small class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Varanasi_Ganga_Ghat.jpg" target="_blank" rel="noopener noreferrer">Dhirajpop / Wikimedia Commons</a> · CC BY-SA 4.0</small></section>
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-copy"><p class="eyebrow">A little taste of Kashi · Indore</p><h1 id="hero-title"><span>Banaras Ka Asli Zaika,</span><span>Ab Indore Mein Bhi.</span></h1><p>Experience the authentic flavours of Banaras, served with comfort, tradition and a touch of Thath.</p><div class="actions"><button class="btn gold" id="hero-btn">Explore Our Menu</button><a href="about.html" class="btn">Our Story</a></div></div></section>
 <section class="story" id="story" aria-labelledby="story-title"><div class="wrap story-grid"><div><p class="eyebrow">Banarasi Thath ki kahani</p><h2 id="story-title" lang="hi">स्वाद भी, सुकून भी, ठाठ भी!</h2><p lang="hi">बनारसी ठाठ की शुरुआत इंदौर की एक खूबसूरत ज़रूरत से हुई—ऐसी चौपाटी, जहाँ स्वाद के साथ सुकून भी मिले। बनारस के जायकों और इंदौर के अपनेपन के बीच हमारी पूरी कहानी जानिए।</p><a class="btn gold" href="about.html">Read Our Story</a></div><figure class="story-image"><img loading="lazy" decoding="async" src="assets/images/banarasi-thath-storefront-v1.png" alt="Banarasi Thath restaurant entrance in Indore, illuminated at night"><figcaption>Banarasi Thath · Indore</figcaption></figure></div></section>
 <section id="menu" class="menu" aria-labelledby="menu-title"><div class="wrap"><div class="menu-head"><div><p class="eyebrow">Galiyan of Banaras</p><h2 id="menu-title" class="title">Banaras Ka Zaika</h2></div><p>Har dish mein Banaras ka asli swaad.</p></div><p style="margin:26px 0 0"><button id="open-menu" class="btn gold" aria-expanded="false" aria-controls="content">Explore Full Menu</button></p><div id="content" class="content"><div id="filters" class="filters" aria-label="Menu filters"></div><div id="cards" class="cards" aria-live="polite"></div></div></div></section>
 <section id="reviews" class="reviews" aria-labelledby="reviews-title"><div class="wrap review-grid"><div><p class="eyebrow">Google reviews</p><div class="review-mark" aria-hidden="true">★</div></div><div class="review-copy"><h2 id="reviews-title" class="title">Mehmaan Kya Kehte Hain</h2><p>Discover what our guests say about their Banarasi food experience.</p><a target="_blank" rel="noopener noreferrer" class="btn gold" href="https://maps.app.goo.gl/GXZGDE2XpxfzCpaf8">Read Reviews on Google</a></div></div></section>
 <section id="instagram" class="instagram" aria-labelledby="gallery-title"><div class="wrap"><div class="insta-heading"><div><p class="eyebrow">From our table</p><h2 id="gallery-title" class="title">A Glimpse of Banaras</h2></div><p>A curated food gallery inspired by the colours and textures of Indian street food.</p></div><div class="insta-grid"><figure class="insta-photo" data-fallback="Food photograph unavailable"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1739369294765-093089266e81?auto=format&fit=crop&w=1100&q=85" alt="Golden kachoris arranged at an Indian street-food stall" onerror="this.closest('.insta-photo').classList.add('is-fallback');this.remove()"></figure><figure class="insta-photo" data-fallback="Food photograph unavailable"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1100&q=85" alt="Indian chaat served in a bowl with fresh herbs" onerror="this.closest('.insta-photo').classList.add('is-fallback');this.remove()"></figure><figure class="insta-photo" data-fallback="Food photograph unavailable"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1100&q=85" alt="Traditional Indian street-food style platter" onerror="this.closest('.insta-photo').classList.add('is-fallback');this.remove()"></figure></div></div></section>
-<section id="find" class="find" aria-labelledby="find-title"><div class="wrap find-grid"><div><p class="eyebrow">Find us</p><h2 id="find-title" class="title">Come for the zaika. Stay for the ehsaas.</h2><p>Shop No. 3, Nagar Nigam Parking, Near Hotel Marriott, Scheme No. 54, Indore, Madhya Pradesh 452010<br>+91 91710 00306 · 11 AM – 11 PM</p><a class="btn gold" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/GXZGDE2XpxfzCpaf8">Get Directions</a></div><a class="map-link" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/GXZGDE2XpxfzCpaf8"><span class="eyebrow">Indore, Madhya Pradesh</span><strong>Open directions in Google Maps →</strong></a></div></section></main>
+<section id="find" class="find" aria-labelledby="find-title"><div class="wrap find-grid"><div><p class="eyebrow">Find us</p><h2 id="find-title" class="title">Come for the zaika. Stay for the ehsaas.</h2><p>Shop No. 3, Nagar Nigam Parking, Near Hotel Marriott, Scheme No. 54, Indore, Madhya Pradesh 452010<br>+91 72757 99640 · 11 AM – 11 PM</p><a class="btn gold" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/GXZGDE2XpxfzCpaf8">Get Directions</a></div><a class="map-link" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/GXZGDE2XpxfzCpaf8"><span class="eyebrow">Indore, Madhya Pradesh</span><strong>Open directions in Google Maps →</strong></a></div></section></main>
 <script>
 /* Legacy menu script retained for rollback. The current menu is loaded from menu.js below.
 const chaat='https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=900&q=85',kachori='https://images.unsplash.com/photo-1739369294765-093089266e81?auto=format&fit=crop&w=900&q=85',snack='https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85',indian='https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=85',noodles='https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85',coffee='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85';
