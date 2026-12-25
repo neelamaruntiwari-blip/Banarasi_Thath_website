@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://banarasi-thath-indore-updated.glazedmanta.chatgpt.site/sitemap.xml
+Sitemap: https://www.banarasithath.in/sitemap.xml
